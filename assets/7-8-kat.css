@@ -34,7 +34,7 @@
 .kat-sub { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 16px; }
 .kat-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-width: 0; }
 .kat-gl { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-dim); }
-.kat-a .chips-row, .kat-sub .chips-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.kat-sub .chips-row { display: flex; flex-wrap: wrap; gap: 8px; }
 
 @media (max-width: 700px) {   /* телефон: разделы и уточнения листаются вбок одной строкой, а не стопкой */
   .kat-cats, .kat-sub .chips-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * clamp(8px, 4vw, 20px)); padding-right: clamp(8px, 4vw, 20px); }
@@ -76,7 +76,23 @@
 .kat-ck.off { opacity: .45; }
 .kat-side-f { display: flex; gap: 8px; }
 .kat-close { border: 0; background: var(--night-3); color: var(--ink); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1rem; }
+/* своя полоса прокрутки у фильтров: тонкая, в цвет сайта, при наведении толще; края затухают, если список продолжается */
+.kat-side { --kat-sb: color-mix(in srgb, var(--gold) 55%, transparent); --kat-fade: 28px; overscroll-behavior: contain; scroll-behavior: smooth; padding-right: 14px; }
+.kat-side::-webkit-scrollbar { width: 10px; }
+.kat-side::-webkit-scrollbar-track { background: color-mix(in srgb, var(--gold) 10%, transparent); border-radius: 10px; border: 3px solid transparent; background-clip: padding-box; margin: 6px 0; }
+.kat-side::-webkit-scrollbar-thumb { background: var(--kat-sb); border-radius: 10px; border: 3px solid transparent; background-clip: padding-box; min-height: 40px; }
+.kat-side:hover::-webkit-scrollbar-thumb { border-width: 2px; background-color: color-mix(in srgb, var(--gold) 80%, transparent); }
+.kat-side::-webkit-scrollbar-thumb:active { background-color: var(--gold); border-width: 1px; }
+@supports (-moz-appearance: none) { .kat-side { scrollbar-width: thin; scrollbar-color: var(--kat-sb) transparent; } }
+/* затухание — только у содержимого (левый слой маски), полоса прокрутки справа остаётся чёткой (правый слой 10px) */
+.kat-side.kat-up, .kat-side.kat-down { -webkit-mask-size: calc(100% - 10px) 100%, 10px 100%; mask-size: calc(100% - 10px) 100%, 10px 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.kat-side.kat-down { -webkit-mask-image: linear-gradient(#000 calc(100% - var(--kat-fade)), transparent), linear-gradient(#000, #000); mask-image: linear-gradient(#000 calc(100% - var(--kat-fade)), transparent), linear-gradient(#000, #000); -webkit-mask-position: 0 0, 100% 0; mask-position: 0 0, 100% 0; }
+.kat-side.kat-up { -webkit-mask-image: linear-gradient(transparent, #000 var(--kat-fade)), linear-gradient(#000, #000); mask-image: linear-gradient(transparent, #000 var(--kat-fade)), linear-gradient(#000, #000); -webkit-mask-position: 0 0, 100% 0; mask-position: 0 0, 100% 0; }
+.kat-side.kat-up.kat-down { -webkit-mask-image: linear-gradient(transparent, #000 var(--kat-fade), #000 calc(100% - var(--kat-fade)), transparent), linear-gradient(#000, #000); mask-image: linear-gradient(transparent, #000 var(--kat-fade), #000 calc(100% - var(--kat-fade)), transparent), linear-gradient(#000, #000); -webkit-mask-position: 0 0, 100% 0; mask-position: 0 0, 100% 0; }
 @media (max-width: 860px) {
+  /* в шторке шапка и кнопки липкие — затухание не нужно, полоса та же */
+  .kat-side.kat-up, .kat-side.kat-down { -webkit-mask-image: none; mask-image: none; }
+  .kat-side { padding-right: 18px; }
   .kat-body { grid-template-columns: minmax(0, 1fr); }
   .kat-fbtn { display: inline-flex; }
   .kat-side { position: fixed; z-index: 120; left: 0; right: 0; bottom: 0; top: auto; max-height: 82vh; padding: 0 18px calc(16px + env(safe-area-inset-bottom)); background: var(--night-2); border-radius: 20px 20px 0 0; box-shadow: 0 -20px 50px rgba(0, 0, 0, .35); transform: translateY(105%); transition: transform .3s ease; overflow: auto; }
@@ -93,8 +109,8 @@
 .kat-c > .kat-tools { margin-top: 0; }
 .kat-stick { padding-bottom: 10px; }
 .kat-anch { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px; }
-.kat-a { flex: none; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 600; font-size: .92rem; transition: background .2s, color .2s; }
-.kat-a.on, .kat-a:hover { background: var(--btn); color: var(--btn-fg); border-color: var(--btn); }
+.kat-an { flex: none; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 600; font-size: .92rem; transition: background .2s, color .2s; }
+.kat-an.on, .kat-an:hover { background: var(--btn); color: var(--btn-fg); border-color: var(--btn); }
 .kat-c .kat-plant { margin-top: 18px; }
 .kat-sec { padding-top: clamp(24px, 4vw, 40px); scroll-margin-top: 160px; }
 .kat-sec-h { display: flex; gap: clamp(12px, 2vw, 20px); align-items: center; margin-bottom: 18px; }
@@ -131,3 +147,19 @@
 .kat-soon-note { display: flex; flex-direction: column; gap: 4px; margin: 0; color: var(--ink-dim); }
 .kat-soon-note b { color: var(--ink); font-size: 1.1rem; }
 .kat-soonp .sticky-buy, .kat-soonp #p25Sticky { display: none !important; }
+
+/* ===== А: эффект за карточкой при наведении (слой внутри карточки, под содержимым) ===== */
+.kat-a #grid .card { position: relative; isolation: isolate; transition: box-shadow .35s ease, transform .35s ease; }
+.kat-fx { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.kat-fx > i { position: absolute; pointer-events: none; }
+.kat-a #grid .card.kat-lit { box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 55%, transparent), 0 18px 50px -12px color-mix(in srgb, var(--gold) 40%, transparent); }
+html.day .kat-a #grid .card.kat-lit { box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 40%, transparent), 0 20px 46px -14px rgba(232, 170, 60, .45); }
+/* ночь: падающая звезда как «желание» на главной + мерцающие звёздочки */
+.kat-star { height: 2px; width: 120px; margin-top: -1px; transform-origin: 0 50%; border-radius: 2px; background: linear-gradient(90deg, transparent, rgba(255, 233, 168, .3) 45%, #FFE9A8); }
+.kat-star::after { content: ''; position: absolute; right: -3px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 12px 4px #FFE9A8; }
+.kat-dust { width: 4px; height: 4px; border-radius: 50%; background: #FFE9A8; box-shadow: 0 0 6px 2px rgba(255, 233, 168, .7); }
+.kat-tw { width: 3px; height: 3px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px 2px rgba(255, 246, 218, .8); }
+/* день: мягкие тёплые лучи и блики */
+.kat-ray { transform-origin: 50% 0; border-radius: 40px; background: linear-gradient(180deg, transparent, rgba(247, 184, 70, .55) 30%, rgba(255, 210, 120, .75) 52%, rgba(247, 184, 70, .4) 72%, transparent); filter: blur(5px); }
+.kat-ray::after { content: ''; position: absolute; left: 35%; width: 30%; top: 15%; bottom: 15%; border-radius: inherit; background: linear-gradient(180deg, transparent, rgba(255, 248, 225, .9), transparent); filter: blur(3px); }
+.kat-glint { width: 26px; height: 26px; filter: drop-shadow(0 0 4px rgba(240, 170, 50, .9)); background: radial-gradient(circle, #fff 0 16%, rgba(255, 200, 90, .95) 30%, transparent 64%); clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%); }

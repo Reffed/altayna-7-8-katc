@@ -168,6 +168,7 @@
         ${plantBar()}
         <div class="grid g7" id="grid"></div><div class="kat-more" id="katMore"></div>`;
       bindTools(box, drawGrid);
+      skyFx($('#grid'));
       setAbout(); drawGrid();
     };
     const drawGrid = () => {
@@ -237,9 +238,13 @@
       st.cat = st.f.cat.size === 1 ? [...st.f.cat][0] : 'all'; st.line = st.f.line.size === 1 ? [...st.f.line][0] : 'all'; setAbout();
       saveUrl();
     };
-    const redraw = () => { drawSide(); drawGrid(); };
+    // края прокрутки: плавное затухание сверху/снизу, только если там ещё есть пункты
+    const edge = () => { const m = side.scrollHeight - side.clientHeight; side.classList.toggle('kat-up', side.scrollTop > 4); side.classList.toggle('kat-down', m > 4 && side.scrollTop < m - 4); };
+    side.addEventListener('scroll', edge, { passive: true }); addEventListener('resize', edge);
+    new MutationObserver(edge).observe(side, { childList: true });
+    const redraw = () => { drawSide(); drawGrid(); edge(); };
     side.addEventListener('change', e => { const i = e.target.closest('input[data-g]'); if (!i) return; st.f[i.dataset.g][i.checked ? 'add' : 'delete'](i.value); st.shown = PAGE; redraw(); });
-    const open = v => { document.body.classList.toggle('kat-open', v); };
+    const open = v => { document.body.classList.toggle('kat-open', v); if (v) setTimeout(edge, 320); };
     box.addEventListener('click', e => {
       const t = e.target.closest('[data-tile]'), x = e.target.closest('.kat-chipx[data-g]');
       if (t) { st.f.cat.clear(); if (t.dataset.tile !== 'all') st.f.cat.add(t.dataset.tile); st.f.kind.clear(); st.f.line.clear(); st.shown = PAGE; redraw(); return; }
@@ -264,7 +269,7 @@
       const all = sortList(PRODUCTS.filter(p => (!st.ingr || plantsX(p).includes(st.ingr)) && matchQ(p, st.q)), st.sort);
       const cs = cats().map(c => [c, all.filter(p => catOf(p) === c.id)]).filter(([, r]) => r.length);
       $('#katCnt').textContent = nw(all.length);
-      $('#katAnch').innerHTML = cs.map(([c, r]) => `<a href="#kat-${c.id}" class="kat-a" data-a="${c.id}">${esc(c.name)}<span class="kat-n">${r.length}</span></a>`).join('');
+      $('#katAnch').innerHTML = cs.map(([c, r]) => `<a href="#kat-${c.id}" class="kat-an" data-a="${c.id}">${esc(c.name)}<span class="kat-n">${r.length}</span></a>`).join('');
       $('#katSecs').innerHTML = cs.map(([c, r]) => {
         const open = openSec.has(c.id) || st.q || st.ingr, vis = open ? r : r.slice(0, SEC);
         // в «Уходе за лицом» — короткая подсказка-ссылка на линейки
@@ -282,11 +287,11 @@
     let io;
     const spy = () => {
       io?.disconnect();
-      io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) box.querySelectorAll('.kat-a').forEach(a => a.classList.toggle('on', a.dataset.a === en.target.dataset.sec)); }), { rootMargin: '-35% 0px -60% 0px' });
+      io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) box.querySelectorAll('.kat-an').forEach(a => a.classList.toggle('on', a.dataset.a === en.target.dataset.sec)); }), { rootMargin: '-35% 0px -60% 0px' });
       box.querySelectorAll('.kat-sec').forEach(s => io.observe(s));
     };
     box.addEventListener('click', e => {
-      const a = e.target.closest('.kat-a'), m = e.target.closest('[data-open]');
+      const a = e.target.closest('.kat-an'), m = e.target.closest('[data-open]');
       if (a) { e.preventDefault(); const s = $('#kat-' + a.dataset.a); if (s) scrollTo({ top: s.getBoundingClientRect().top + scrollY - ($('#katStick').offsetHeight + parseInt(getComputedStyle(box).getPropertyValue('--kat-top')) + 12), behavior: 'smooth' }); return; }
       if (m) { openSec.add(m.dataset.open); draw(); return; }
       commonClick(e, draw, draw);
@@ -294,7 +299,52 @@
     bindTools(box, draw);
     top(); addEventListener('resize', top);
     draw();
-    if (st.cat !== 'all') setTimeout(() => box.querySelector(`.kat-a[data-a="${st.cat}"]`)?.click(), 300);
+    if (st.cat !== 'all') setTimeout(() => box.querySelector(`.kat-an[data-a="${st.cat}"]`)?.click(), 300);
+  }
+
+  // ===== эффект за карточкой (вариант А): ночью — звездопад как «желание» на главной, днём — падающие лучи и блики =====
+  function skyFx(grid) {
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]shot/.test(location.search)) return;
+    // слой эффекта — ВНУТРИ карточки, под её содержимым (z-index:-1 в isolation): звёзды и лучи идут по фону карточки за названием и ценой, фото — поверх
+    let cur = null, fx = null, timer = 0;
+    const R = (a, b) => a + Math.random() * (b - a);
+    const geo = () => { const body = cur.querySelector('.body'); return { w: cur.clientWidth, h: cur.clientHeight, top: body ? body.offsetTop : cur.clientHeight * .55 }; };
+    const put = (cls, x, y) => { if (!fx || fx.childElementCount > 30) return null; const e = document.createElement('i'); e.className = cls; e.style.left = x + 'px'; e.style.top = y + 'px'; fx.appendChild(e); return e; };
+    const dust = (x, y) => { const d = put('kat-dust', x + R(-6, 6), y + R(-4, 4)); if (!d) return;
+      d.animate([{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }, { transform: `translate(calc(-50% + ${R(-14, 14)}px), calc(-50% + ${R(10, 30)}px)) scale(.2)`, opacity: 0 }], { duration: R(700, 1200), easing: 'ease-out' }).onfinish = () => d.remove(); };
+    const star = () => {   // падающая звезда, как «желание» на главной: голова + след + золотая пыль
+      const g = geo(), ang = R(14, 30), x = R(-.3, .45) * g.w, y = g.top + R(-6, (g.h - g.top) * .45), len = g.w * R(.8, 1.2), dur = R(1100, 1500);
+      const s = put('kat-star', x, y); if (!s) return;
+      s.style.width = Math.round(g.w * R(.35, .5)) + 'px';
+      s.animate([{ transform: `rotate(${ang}deg) translateX(-20px) scaleX(.15)`, opacity: 0 }, { opacity: 1, offset: .2 },
+        { transform: `rotate(${ang}deg) translateX(${len}px) scaleX(1)`, opacity: 0 }], { duration: dur, easing: 'cubic-bezier(.2,.6,.3,1)' }).onfinish = () => s.remove();
+      const rad = ang * Math.PI / 180;
+      for (let i = 0; i < 4; i++) setTimeout(() => dust(x + Math.cos(rad) * len * (.35 + i * .15), y + Math.sin(rad) * len * (.35 + i * .15)), dur * (.3 + i * .13));
+    };
+    const twinkle = () => { const g = geo(), d = put('kat-tw', R(.05, .95) * g.w, g.top + R(.08, .92) * (g.h - g.top)); if (!d) return;
+      d.animate([{ opacity: 0, transform: 'translate(-50%,-50%) scale(.3)' }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1)', offset: .5 }, { opacity: 0, transform: 'translate(-50%,-50%) scale(.3)' }], { duration: R(1200, 2000), easing: 'ease-in-out' }).onfinish = () => d.remove(); };
+    const ray = () => {   // луч солнца: мягкая полоса скользит наискосок сверху вниз
+      const g = geo(), r = put('kat-ray', R(-.1, .9) * g.w, g.top - 40); if (!r) return;
+      r.style.width = R(28, 60) + 'px'; r.style.height = (g.h - g.top) * 1.6 + 'px';
+      r.animate([{ transform: 'rotate(22deg) translateY(-25%)', opacity: 0 }, { opacity: R(.7, 1), offset: .4 }, { transform: 'rotate(22deg) translateY(12%)', opacity: 0 }], { duration: R(1700, 2400), easing: 'ease-in-out' }).onfinish = () => r.remove();
+    };
+    const glint = () => {   // блик-искра
+      const g = geo(), e = put('kat-glint', R(.06, .94) * g.w, g.top + R(.1, .9) * (g.h - g.top)); if (!e) return; const sc = R(.7, 1.3);
+      e.animate([{ transform: 'translate(-50%,-50%) scale(0) rotate(0deg)', opacity: 0 }, { transform: `translate(-50%,-50%) scale(${sc}) rotate(45deg)`, opacity: 1, offset: .45 }, { transform: 'translate(-50%,-50%) scale(0) rotate(90deg)', opacity: 0 }], { duration: R(900, 1400), easing: 'ease-in-out' }).onfinish = () => e.remove();
+    };
+    const burst = () => {
+      if (!cur || !cur.isConnected) return stop();
+      if (document.documentElement.classList.contains('day')) { ray(); if (Math.random() < .5) setTimeout(() => cur && ray(), 400); for (let i = 0; i < 2; i++) setTimeout(() => cur && glint(), 150 + i * 300); }
+      else { star(); if (Math.random() < .45) setTimeout(() => cur && star(), R(300, 550)); twinkle(); twinkle(); }
+    };
+    const stop = () => { clearInterval(timer); timer = 0; if (cur) cur.classList.remove('kat-lit'); const f = fx; if (f) setTimeout(() => f.remove(), 1600); cur = fx = null; };
+    grid.addEventListener('pointerover', e => {
+      const c = e.target.closest('.card'); if (!c || c === cur) return;
+      stop(); cur = c; c.classList.add('kat-lit');
+      fx = document.createElement('span'); fx.className = 'kat-fx'; fx.setAttribute('aria-hidden', 'true'); c.prepend(fx);
+      burst(); timer = setInterval(burst, 800);
+    });
+    grid.addEventListener('pointerout', e => { if (cur && !cur.contains(e.relatedTarget) && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('.card'))) stop(); });
   }
 
   // ---------- общее для режимов ----------
