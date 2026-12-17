@@ -1,0 +1,4 @@
+/* п.8 В «Сайт.docx» — «Умная природная косметика» / Где горы касаются звёзд / «Почувствуй [силу] Алтая» / кнопки */
+.hero .p8-lead { font-size: clamp(1.25rem, 2vw, 1.6rem); letter-spacing: .01em; margin-top: .2em; }
+.hero .p8-lead .rotator { min-width: 0; padding: 0 .08em; }
+.hero .eyebrow::before { display: none; }   /* «Умная природная косметика» — без тире (просьба Игоря) */

@@ -1,0 +1,15 @@
+/* п.18 «Сайт.docx» — фильтр по типу средства: число средств на фильтре + на карточке «для кого» (когда выбран тип) */
+.chip .p18-n { display: inline-block; margin-left: 6px; min-width: 1.5em; padding: 0 6px; border-radius: 999px; font-size: .72rem; font-weight: 600; line-height: 1.6;
+  background: color-mix(in srgb, currentColor 12%, transparent); text-align: center; }
+.card .for-whom { display: none; }
+.grid.p18-type .card .for-whom { display: block; margin: 2px 0 4px; font-size: .78rem; line-height: 1.35; color: var(--c); font-weight: 600; }
+.chips-row { flex-wrap: wrap; }
+/* одинаковые названия у одного типа — запас высоты переносим с названия на подпись, чтобы она шла сразу под ним и карточки были ровными */
+.grid.p18-type .card.c7 .title { min-height: 0; }
+.grid.p18-type .card .for-whom { min-height: 2.7em; }
+@media (max-width: 900px) {
+  .chips-row { flex-wrap: nowrap; margin: 0 -16px; padding: 0 16px 4px; }
+  .chips-row .chip { flex: none; white-space: nowrap; }
+  .grid.p18-type .card.c7 .title { min-height: 0; }
+  .grid.p18-type .card .for-whom { font-size: .72rem; min-height: 2.8em; margin-top: 0; }
+}

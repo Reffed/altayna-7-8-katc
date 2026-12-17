@@ -1,0 +1,10 @@
+/* п.21 — полное название в заголовке товара: длиннее прежнего, поэтому шрифт чуть меньше; объём — мельче, той же строкой */
+.product h1.p21-h { font-size: clamp(1.9rem, 3.2vw, 2.9rem); line-height: 1.12; margin-bottom: 14px; }
+.p21-vol { font-size: .62em; white-space: nowrap; opacity: .75; }
+@media (max-width: 700px) { .product h1.p21-h { font-size: 1.85rem; } }
+/* липкая кнопка «В корзину» на телефоне: полное название не обрезаем — переносим на 2-ю строку; внутренние отступы и зазор до кнопки */
+@media (max-width: 900px) {
+  .sticky-buy { padding-top: 10px; padding-bottom: 10px; gap: 14px; }
+  .crumbs { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.4; padding-bottom: 4px; }   /* «крошки» тоже не обрезаем */
+  .sticky-buy b { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; font-size: .82rem; margin-bottom: 3px; }
+}

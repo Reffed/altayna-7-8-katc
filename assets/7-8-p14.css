@@ -1,0 +1,21 @@
+/* п.14 Б «Название + подпись»: двойные названия линеек */
+/* главная — вкладки в два этажа */
+.tabs .tab.t14 { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; border-radius: 20px; padding: 10px 20px 11px; line-height: 1.2; }
+.tabs .tab.t14 b { font-size: 1.02rem; font-weight: 700; }
+.tabs .tab.t14 small { font-size: .74rem; font-weight: 500; opacity: .78; white-space: nowrap; }
+/* главная — заголовок линейки рядом с фото */
+.line-info h3.h14 { margin-bottom: 2px; }
+.line-info .ln-sub { color: var(--c); font-weight: 600; font-size: .98rem; letter-spacing: .01em; margin: 0 0 14px; opacity: .9; }
+/* каталог — плитки: число средств маленьким значком рядом с названием */
+.lt-t b em.lt-n { font-style: normal; font-size: .68rem; font-weight: 600; vertical-align: .25em; margin-left: 6px; padding: 1px 7px; border-radius: 999px;
+  background: color-mix(in srgb, currentColor 14%, transparent); opacity: .85; }
+/* каталог — полки: на телефоне пояснение показываем (без списка ягод) */
+.shelf-h p.p14 .sh-sub { color: var(--c); font-weight: 600; }
+@media (max-width: 760px) {
+  .shelf-h p.p14 { display: block; margin-top: 2px; }
+  .shelf-h p.p14 .sh-ingr { display: none; }
+  .tabs:has(.t14) { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; margin-right: -20px; padding-right: 20px; scrollbar-width: none; }
+  .tabs:has(.t14)::-webkit-scrollbar { display: none; }
+  .tabs .tab.t14 { flex: none; scroll-snap-align: start; max-width: 72vw; }
+  .tabs .tab.t14 small { white-space: normal; }
+}

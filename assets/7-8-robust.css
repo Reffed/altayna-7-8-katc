@@ -1,0 +1,17 @@
+/* Устойчивость к контенту (стресс-проверка 2026-12-16): новые тексты/фото/линейки не ломают вёрстку. Текст не обрезаем — переносим. */
+/* очень длинное слово (название растения, артикул) переносится, а не распирает страницу */
+h1, h2, h3, h4, p, b, small, .title, .p-lead, .ingr > div, .line-name, .c15-prod b, .sticky-buy b, .crumbs { overflow-wrap: anywhere; }
+/* сетка журнала: на экранах уже 320px карточка не шире экрана */
+.posts { grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); }
+/* вкладки линеек на главной: если линеек станет 5+, переносятся на новую строку, а не вылезают */
+.lines .tabs { flex-wrap: wrap; }
+.lines .tabs .tab { min-width: 0; }
+/* подписи над цифрами (главная): отступ, чтобы крупная цифра не задевала подпись */
+.p13-pre, .p16-pre { margin-bottom: 6px; }
+.p16 .p16-n { margin-bottom: 4px; }   /* цифра крупным шрифтом: строчная рамка выходит на 3px ниже — отступ до подписи под ней */
+/* «Алтай в баночке» в статье: подпись отдельной строкой над названием товара */
+.article .eyebrow { display: flex; width: fit-content; }
+/* страница истории: плашка «✎ текст готовит бренд» на узком экране — в потоке, а не поверх текста */
+@media (max-width: 420px) { .h12-draft .h12-dtag, .h12-draft .h12-ptag, .h12-dtag.h12-dtag, .h12-ptag.h12-ptag { position: static; display: inline-block; margin: 0 0 10px; } }
+/* нет файла фото → аккуратная заглушка вместо «битой» картинки */
+img.img-missing { object-fit: contain !important; background: var(--tint, #F3EEE6); }

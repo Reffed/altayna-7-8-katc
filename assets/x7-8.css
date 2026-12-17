@@ -1,0 +1,139 @@
+/* 7.8 «Правки» — рабочая версия под документ «Сайт.docx». Основа — №7.
+   п.1 Интро: белый логотип на чёрном → фон светлеет в туман → птичка-кратка над «Й» летит на зрителя и уносит туман */
+
+/* пока скрипт не загрузился — сразу чёрный экран, чтобы сайт не мелькнул */
+html.intro body::before { content: ''; position: fixed; inset: 0; z-index: 399; background: #050608; }
+html.intro.x78-ready body::before { display: none; }
+html.intro { overflow: hidden; }
+
+.x78 { position: fixed; inset: 0; z-index: 400; overflow: hidden; cursor: pointer; }
+.x78.go { pointer-events: none; cursor: auto; }   /* туман расходится — клики сразу проходят к сайту */
+.x78 .x78-dark { position: absolute; inset: 0; background: #050608; transition: opacity 1.4s ease; }
+.x78 .x78-mist { position: absolute; inset: 0;   /* туман-подложка всегда под чёрным: чёрное тает — проступает туман */
+  background: radial-gradient(85% 75% at 50% 45%, #B9C3CB 0%, #8E9BA7 55%, #6C7986 100%); }
+.x78.s2 .x78-dark { opacity: 0; }
+.x78.go .x78-mist { opacity: 0; transition: opacity 2s ease .1s; }
+
+/* слои тумана (свои текстуры из 7.7): появляются, «дышат», потом расходятся в стороны */
+.x78 .x78-f { position: absolute; width: 150vw; height: 150vh; left: var(--x); top: var(--y); opacity: 0;
+  transition: transform 2.6s cubic-bezier(.45,0,.2,1), opacity 1.4s ease; will-change: transform, opacity; }
+.x78 .x78-f i { position: absolute; inset: 0; background-position: center; background-size: 100% 100%; background-repeat: no-repeat;
+  filter: blur(var(--bl, 6px)); animation: x78-breathe var(--t, 9s) ease-in-out infinite alternate; will-change: transform; }
+@keyframes x78-breathe { from { transform: translate3d(-3%, 0, 0) scale(1); } to { transform: translate3d(3%, -2%, 0) scale(1.08); } }
+.x78.s2 .x78-f { opacity: var(--o, .6); }
+.x78.go .x78-f { transform: translate3d(var(--dx), var(--dy), 0) scale(1.5); opacity: 0; transition: transform 2.6s cubic-bezier(.45,0,.2,1), opacity 2s ease .3s; }
+
+/* логотип — белые линии рисуются «пером» */
+.x78-logo { position: absolute; left: 50%; top: 47%; width: min(560px, 74vw); transform: translate(-50%, -50%); z-index: 2; overflow: visible;
+  transition: opacity 1.1s ease, filter 1.1s ease, transform 1.4s ease; }
+.x78-logo path { fill: none; stroke: #FFFFFF; stroke-width: 5.4; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s cubic-bezier(.6,0,.25,1); }
+.x78.s1 .x78-logo path { stroke-dashoffset: 0; }
+.x78.s2 .x78-logo { filter: drop-shadow(0 0 14px rgba(40,50,62,.45)); }
+.x78-logo .bird { stroke-dasharray: none; stroke-dashoffset: 0; stroke-width: 5.6; opacity: 0; transition: opacity .5s ease; }
+.x78.s1b .x78-logo .bird { opacity: 1; }
+.x78.fly .x78-logo .bird { opacity: 0; transition: none; }
+.x78.fly .x78-logo { opacity: 0; filter: blur(8px); transform: translate(-50%, -50%) scale(1.04); }
+
+/* птичка, которая летит на зрителя: элемент изначально огромный (чёткий вектор), уменьшен трансформом */
+.x78-bird { position: absolute; z-index: 3; left: 50%; top: 50%; width: 170vmax; aspect-ratio: 35 / 18; margin: calc(-170vmax * 18 / 35 / 2) 0 0 -85vmax;
+  pointer-events: none; opacity: 0; will-change: transform, opacity; }
+.x78-bird svg { width: 100%; height: 100%; overflow: visible; display: block; }
+.x78-bird path { fill: none; stroke: #FFFFFF; stroke-width: 5.6; stroke-linecap: round; stroke-linejoin: round; vector-effect: none;
+  transform-box: fill-box; transform-origin: 50% 60%; }
+.x78.fly .x78-bird path { animation: x78-flap .62s ease-in-out 2 .15s; }
+@keyframes x78-flap { 0%, 100% { transform: scaleY(1); } 45% { transform: scaleY(.62); } }
+
+.x78-skip { position: absolute; z-index: 4; right: 24px; bottom: 22px; background: none; border: 0; color: rgba(255,255,255,.55);
+  font: .78rem var(--body); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; transition: opacity .5s; }
+.x78-skip:hover { color: #FFF; }
+.x78.go .x78-skip { opacity: 0; }
+
+/* сайт под туманом: первый экран размыт и проявляется вместе с рассеиванием */
+.hero .bg { transition: filter 2.6s ease; }
+html.intro .hero .bg { filter: blur(14px) brightness(.8); }
+.hero .content { transition: opacity 1.4s ease .3s, transform 1.4s ease .3s; }
+html.intro .hero .content { opacity: 0; transform: translateY(24px); }
+html.intro .header { opacity: 0; }
+.header { transition: opacity 1.2s ease .5s; }
+
+@media (max-width: 560px) { .x78 .x78-f { width: 260vw; height: 130vh; } .x78-logo { width: 82vw; } }
+
+/* п.2 Падающая звезда: тонкий светящийся след вдоль пути, постепенно гаснет (полёт замедлен в fx.js через build7x) */
+.wish-trail { position: fixed; width: 493px; height: 1px; margin-top: -.5px; transform-origin: 0 50%; z-index: 94; pointer-events: none;
+  background: linear-gradient(90deg, rgba(255,240,200,0) 0%, rgba(255,240,200,.35) 45%, rgba(255,246,218,.85) 100%);
+  box-shadow: 0 0 6px 1px rgba(255,226,150,.45); border-radius: 1px; }
+
+/* п.3 Днём падающих звёзд нет — и подсказки «загадайте желание» тоже */
+html.day .wish-hint { display: none; }
+
+/* п.5 Подписи к фотографиям убраны (все фото — бренда; подписи появятся в статьях журнала). В подвале — без «Фото Алтая — Алтайна» */
+.photo-credit, .footer .credits { display: none !important; }
+
+/* п.9 Читаемость днём: мягкое локальное затемнение только за текстом первого экрана, пейзаж вокруг остаётся ярким */
+html.day .hero .content::before { content: ''; position: absolute; z-index: -1; pointer-events: none;
+  left: -14%; top: 70px; width: min(1180px, 112%); height: calc(100% - 150px);
+  background: radial-gradient(ellipse 58% 62% at 34% 50%, rgba(8,26,54,.5) 0%, rgba(8,26,54,.32) 45%, rgba(8,26,54,.12) 72%, rgba(8,26,54,0) 100%);
+  filter: blur(14px); }
+/* «Журнал об Алтае» днём — полупрозрачная тёмная подложка, не теряется на светлых камнях */
+html.day .hero .btn.ghost { background: rgba(12,30,58,.36); border-color: rgba(255,255,255,.4); color: #fff;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+@media (max-width: 560px) { html.day .hero .content::before { left: -30%; width: 160%; top: 90px; height: calc(100% - 170px); } }
+
+
+/* Стрелки-SVG вместо символов «→ ← ↘ ›» (в Manrope их нет — съезжали вниз на Windows/телефонах) */
+svg.ic-arr { display: inline-block; width: .9em; height: .9em; vertical-align: -.1em; fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round; overflow: visible; flex: none; position: static; }
+.arr svg.ic-arr { width: 1.05em; height: 1.05em; vertical-align: 0; }
+.car-btn { display: grid; place-items: center; }
+.car-btn svg.ic-arr { width: 1.1em; height: 1.1em; vertical-align: 0; }
+
+
+/* Галерея карточки: студийные фото бренда на белом — целиком, без обрезки (2026-12-14) */
+.p7 .g-main.studio { background: #fff; }
+.p7 .g-main.studio img { object-fit: contain; padding: 4%; }
+.g-thumbs { overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.g-thumbs::-webkit-scrollbar { display: none; }
+.g-thumbs button { flex: none; }
+.g-thumbs button.studio { background: #fff; }
+.g-thumbs button.studio img { object-fit: contain; padding: 4px; }
+
+/* 2026-12-16 «убери обрезку везде» (Кирилл): тексты не обрезаем многоточием и не ограничиваем числом строк — переносим целиком, ровность держат отступы */
+.lt-t small { display: block; -webkit-line-clamp: unset; overflow: visible; line-height: 1.35; margin-top: 2px; }
+@media (max-width: 900px) {
+  .lt-t small { -webkit-line-clamp: unset; }
+  .crumbs { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.4; padding-bottom: 4px; }
+  .sticky-buy b { white-space: normal; overflow: visible; text-overflow: clip; }
+}
+
+/* п.25 (2026-12-16) Б «Цена + итог»: при 2+ шт. — «за 1 шт.» у цены и строка «Итого» под ней; длинные суммы переносятся, не обрезаются */
+.p25-box { min-width: 0; }
+.p25-unit { font-size: .9rem; font-weight: 400; color: var(--ink-dim); margin-left: 6px; white-space: nowrap; }
+.p25-sum { margin: 6px 0 0; font-size: 1rem; line-height: 1.35; color: var(--ink); animation: p25in .3s ease; }
+.p25-sum b { font-weight: 700; white-space: nowrap; }
+@keyframes p25in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .p25-sum { animation: none; } }
+
+/* п.26 (2026-12-16) Б «Тропа к скидке» в корзине: тропа с отметками, точка поднимается с каждым средством; зачёркнутые цены */
+.p26 { margin: 0 0 18px; padding: 14px 16px 6px; border-radius: 18px; border: 1px dashed var(--line); }
+.p26.got { border-style: solid; border-color: color-mix(in srgb, var(--gold) 55%, transparent); }
+.p26-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 14px; }
+.p26-h b { color: var(--gold); font-size: .95rem; }
+.p26-h span { font-size: .88rem; color: var(--ink); line-height: 1.4; }
+.p26-svg { display: block; width: 100%; max-width: 420px; height: auto; margin: 14px auto 4px; overflow: visible; }
+.p26-mnt { fill: var(--gold); opacity: .07; }
+.p26-flag { fill: var(--line); stroke: var(--line); stroke-width: 1.5; stroke-linejoin: round; }
+.p26.got .p26-flag { fill: var(--gold); stroke: var(--gold); }
+.p26-way { fill: none; stroke: var(--line); stroke-width: 2; stroke-dasharray: 3 5; stroke-linecap: round; }
+.p26-done { fill: none; stroke: var(--gold); stroke-width: 2.5; stroke-linecap: round; }
+.p26-st { fill: var(--line); stroke: none; }
+.p26-st.on { fill: var(--gold); }
+.p26-lb { font-size: 13px; font-weight: 700; fill: var(--gold); }
+.p26-me { fill: none; stroke: var(--gold); stroke-width: 2; animation: p26p 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes p26p { 50% { transform: scale(1.35); opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .p26-me { animation: none; } }
+.p26-pr s, .p26-old { font-size: .82em; font-weight: 400; color: var(--ink-dim); margin-right: 4px; }
+.p26-pr { white-space: normal; }
+.p26-pr s, .p26-pr span { white-space: nowrap; }
+@media (max-width: 600px) { .p26-lb { font-size: 19px; } .p26-me { stroke-width: 2.5; } }
+.p26-sum span:last-child { color: var(--gold); font-weight: 700; }

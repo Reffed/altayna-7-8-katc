@@ -1,0 +1,24 @@
+/* выпадающие списки в стиле сайта (7-8-dd.js): кнопка + панель; в формах — как поле, вне форм — как чип */
+.dd { position: relative; display: inline-block; max-width: 100%; }
+.dd-native { position: absolute !important; left: 0; bottom: 0; width: 1px !important; height: 1px !important; padding: 0 !important; margin: 0 !important; border: 0 !important; opacity: 0; pointer-events: none; }
+.dd-b { display: flex; align-items: center; justify-content: space-between; gap: 10px; max-width: 100%; text-align: left; cursor: pointer; font: inherit; }
+.dd-b .dd-v { min-width: 0; overflow-wrap: anywhere; }
+.dd-b i { flex: none; font-style: normal; font-size: .8em; color: var(--gold); transition: transform .2s; }
+.dd.open .dd-b i { transform: rotate(180deg); }
+.dd-chip .dd-b { font: 500 .9rem var(--body); color: var(--gold-soft); background: var(--glass); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; }
+.dd-field { display: block; width: 100%; }
+.dd-field .dd-b { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; font: 1rem var(--body); background: var(--page); color: var(--gold-soft); }
+html.day .dd-field .dd-b, .tone-light .dd-field .dd-b { background: #FBF9F4; color: var(--blue-deep); }
+.dd.open .dd-b, .dd-b:focus-visible { border-color: var(--gold); outline: none; box-shadow: 0 0 0 1px var(--gold); }
+.dd.bad .dd-b { border-color: #E0707A; }
+.dd-m { position: absolute; left: 0; top: calc(100% + 8px); z-index: 40; list-style: none; margin: 0; padding: 6px; min-width: 100%; width: max-content; max-width: min(340px, 90vw);
+  max-height: min(320px, 60vh); overflow-y: auto; border-radius: 18px; border: 1px solid var(--line); background: var(--night-2); box-shadow: 0 16px 40px rgba(0, 0, 0, .35); animation: ddIn .18s ease; }
+.dd-field .dd-m { width: 100%; max-width: none; }
+.dd-m.dd-r { left: auto; right: 0; }
+.dd-m li { padding: 10px 14px; border-radius: 12px; cursor: pointer; font-size: .92rem; color: var(--ink); line-height: 1.35; outline: none; }
+.dd-m li:hover, .dd-m li:focus-visible { background: color-mix(in srgb, var(--gold) 12%, transparent); color: var(--gold-soft); }
+.dd-m li[aria-selected="true"] { color: var(--gold); font-weight: 600; }
+.dd-m li[aria-selected="true"]::before { content: '✓ '; }
+.dd-m li[aria-disabled="true"] { opacity: .45; cursor: default; }
+@keyframes ddIn { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .dd-m { animation: none; } }

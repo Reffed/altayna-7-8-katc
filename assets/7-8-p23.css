@@ -1,0 +1,38 @@
+/* п.23 — галерея товара: стрелки на краях фото, счётчик, увеличение на весь экран. Кнопки стоят во внутренних отступах фото (14px от края), друг на друга не налезают */
+.p7 .g-main.p23 { cursor: zoom-in; touch-action: pan-y; }
+.p7 .g-main.p23 > img { transition: opacity .14s; }
+.p7 .g-main.p23 > img.p23-fade { opacity: 0; }
+.p23-arr, .p23-zoom, .p23-x { position: absolute; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  color: var(--blue-deep, #1E2A5A); background: rgba(255,255,255,.88); box-shadow: 0 2px 10px rgba(0,0,0,.14); transition: transform .2s, background .2s; z-index: 2; }
+.p23-arr:hover, .p23-zoom:hover, .p23-x:hover { transform: scale(1.08); background: #fff; }
+.g-main .p23-arr { top: 50%; margin-top: -22px; }
+.p23-prev { left: 14px; }
+.p23-next { right: 14px; }
+.g-main .p23-zoom { top: 14px; right: 14px; width: 40px; height: 40px; }
+.p23-cnt { position: absolute; right: 14px; bottom: 14px; padding: 4px 12px; border-radius: 999px; font-size: .8rem; font-weight: 600; letter-spacing: .04em;
+  color: #fff; background: rgba(20,26,50,.55); z-index: 2; pointer-events: none; }
+@media (hover: hover) { .g-main .p23-arr { opacity: .75; } .g-main:hover .p23-arr { opacity: 1; } }
+@media (max-width: 640px) { .p23-arr { width: 40px; height: 40px; } .g-main .p23-arr { margin-top: -20px; } .p23-prev { left: 10px; } .p23-next { right: 10px; } .g-main .p23-zoom { top: 10px; right: 10px; width: 36px; height: 36px; } .p23-cnt { right: 10px; bottom: 10px; } }
+
+/* на весь экран. Фото не больше экрана устройства: max-width/max-height от ширины и высоты экрана минус поля под кнопки (проценты в grid не ограничивали большие фото) */
+html.p23-lock, html.p23-lock body { overflow: hidden; }
+.p23-lb { position: fixed; inset: 0; z-index: 1000; background: rgba(12,16,34,.985); backdrop-filter: blur(8px); opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
+.p23-lb.on { opacity: 1; visibility: visible; }
+.p23-stage { position: absolute; inset: 0; display: grid; place-items: center; padding: 72px 84px 64px; overflow: hidden; touch-action: none; }
+.p23-stage img { width: auto; height: auto; max-width: min(100%, calc(100vw - 168px)); max-height: calc(100vh - 136px); max-height: calc(100dvh - 136px); box-sizing: border-box; object-fit: contain; border-radius: 12px; cursor: zoom-in; transition: transform .25s; transform-origin: center; user-select: none; -webkit-user-drag: none; }
+.p23-lb.studio .p23-stage img { background: #fff; padding: 3%; }
+.p23-lb.zoomed .p23-stage img { cursor: zoom-out; transition: transform .08s; }
+.p23-lb .p23-arr { top: 50%; margin-top: -24px; width: 48px; height: 48px; }
+.p23-lb .p23-prev { left: 20px; } .p23-lb .p23-next { right: 20px; }
+.p23-x { top: 16px; right: 20px; }
+.p23-lb .p23-cnt { right: auto; left: 50%; bottom: 20px; transform: translateX(-50%); background: rgba(255,255,255,.14); }
+.p23-hint { position: absolute; left: 20px; top: 26px; right: 84px; font-size: .82rem; color: rgba(255,255,255,.6); pointer-events: none; }
+@media (max-width: 640px) {
+  .p23-stage { padding: 68px 12px 64px; }
+  .p23-stage img { max-width: calc(100vw - 24px); max-height: calc(100vh - 132px); max-height: calc(100dvh - 132px); }
+  .p23-lb .p23-arr { top: auto; bottom: 12px; margin-top: 0; width: 44px; height: 44px; }   /* на телефоне стрелки внизу, фото не перекрывают */
+  .p23-lb .p23-prev { left: 16px; } .p23-lb .p23-next { right: 16px; }
+  .p23-lb .p23-cnt { bottom: 22px; }
+  .p23-x { top: 12px; right: 12px; }
+  .p23-hint { left: 16px; top: 24px; right: 68px; }
+}

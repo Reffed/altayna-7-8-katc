@@ -1,0 +1,11 @@
+/* п.20 — краткая особенность под названием средства (одна строка-подсказка, переносится целиком).
+   Строка идёт сразу под названием (и подписью «для кого»): запас высоты у названия убран, цена прижата к низу карточки (.row margin-top:auto). */
+.card .p20-feat { display: block;   /* без обрезки: текст переносится целиком (правило 2026-12-16) */
+  margin: 2px 0 6px; font-size: .8rem; line-height: 1.35; color: color-mix(in srgb, currentColor 72%, transparent); }
+.card.c7:has(.p20-feat) .title, .grid.p18-type .card.c7:has(.p20-feat) .title { min-height: 0; }
+.grid.p18-type .card:has(.p20-feat) .for-whom { min-height: 0; margin-bottom: 0; }
+@media (max-width: 900px) {
+  .card .p20-feat { font-size: .72rem; margin: 1px 0 4px; }
+  .card.c7:has(.p20-feat) .title, .grid.p18-type .card.c7:has(.p20-feat) .title { min-height: 0; }
+  .grid.p18-type .card:has(.p20-feat) .for-whom { min-height: 0; }
+}

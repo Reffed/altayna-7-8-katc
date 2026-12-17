@@ -1,0 +1,133 @@
+/* Каталог по категориям (7-8-kat.js) — режимы .kat-a / .kat-b / .kat-c */
+.kat { --kat-r: 14px; margin-bottom: clamp(20px, 3vw, 32px); }
+.card.c7 .vol:empty, .p-meta span:empty { display: none; }
+.kat-n { display: inline-block; margin-left: .45em; font-size: .72em; font-weight: 600; opacity: .65; font-variant-numeric: tabular-nums; }
+.kat-dot { display: inline-block; width: .6em; height: .6em; border-radius: 50%; background: var(--c, var(--gold)); margin-right: .45em; vertical-align: .05em; flex: none; }
+
+/* --- инструменты: поиск, счётчик, порядок --- */
+.kat-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 18px 0 20px; }
+.kat-tools .cnt { margin-left: auto; color: var(--ink-dim); font-size: .9rem; }
+.kat-search { position: relative; flex: 1 1 260px; max-width: 420px; display: flex; align-items: center; }
+.kat-search svg { position: absolute; left: 14px; width: 18px; height: 18px; color: var(--ink-dim); pointer-events: none; }
+.kat-search input { width: 100%; min-width: 0; padding: 11px 14px 11px 42px; border-radius: 999px; border: 1px solid var(--line); background: var(--night-2); color: var(--ink); font: inherit; font-size: .95rem; }
+.kat-search input::placeholder { color: var(--ink-dim); }
+.kat-search input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+
+/* --- пусто / ещё --- */
+.kat-empty { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: clamp(18px, 3vw, 28px); border: 1px dashed var(--line); border-radius: var(--kat-r); color: var(--ink-dim); }
+.kat-empty b { color: var(--ink); font-size: 1.05rem; }
+.kat-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 16px; margin-top: 26px; }
+.kat-left { color: var(--ink-dim); font-size: .85rem; }
+
+/* --- метки на карточке --- */
+.card.c7 .tag.kat-tag-new { background: var(--gold); color: var(--btn-fg); }
+.card.c7 .tag.kat-tag-soon { background: var(--night-3); color: var(--ink); border: 1px solid var(--line); }
+.card.c7 .kat-soon-row { color: var(--ink-dim); font-size: .85rem; font-style: italic; min-height: 38px; align-items: center; }
+.kat-plant { display: inline-flex; align-items: center; gap: 10px; margin: -6px 0 18px; padding: 8px 10px 8px 16px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); color: var(--ink); }
+.kat-x { border: 0; background: var(--night-3); color: var(--ink); width: 28px; height: 28px; border-radius: 50%; cursor: pointer; flex: none; }
+
+/* ===== А «Вкладки категорий» ===== */
+.kat-cats { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.kat-cat { font: inherit; font-weight: 600; font-size: .98rem; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.kat-cat:hover { border-color: var(--gold); }
+.kat-cat.on { background: var(--btn); color: var(--btn-fg); border-color: var(--btn); }
+.kat-sub { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 16px; }
+.kat-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-width: 0; }
+.kat-gl { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-dim); }
+.kat-a .chips-row, .kat-sub .chips-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 700px) {   /* телефон: разделы и уточнения листаются вбок одной строкой, а не стопкой */
+  .kat-cats, .kat-sub .chips-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * clamp(8px, 4vw, 20px)); padding-right: clamp(8px, 4vw, 20px); }
+  .kat-cats::-webkit-scrollbar, .kat-sub .chips-row::-webkit-scrollbar { display: none; }
+  .kat-cat, .kat-sub .chip { flex: none; }
+  .kat-cat { padding: 9px 15px; font-size: .92rem; }
+  .kat-group { flex-wrap: nowrap; width: 100%; }
+  .kat-sub { flex-direction: column; gap: 10px; }
+}
+
+/* ===== Б «Фильтры сбоку» ===== */
+.kat-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.kat-tile { position: relative; display: flex; flex-direction: column; text-align: left; padding: 0; border-radius: var(--kat-r); overflow: hidden; border: 1px solid var(--line); background: var(--night-2); color: var(--ink); cursor: pointer; font: inherit; transition: transform .2s, border-color .2s, box-shadow .2s; }
+.kat-tile:hover { transform: translateY(-2px); border-color: var(--gold); }
+.kat-tile.on { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold) inset; }
+.kat-tile img, .kat-tile-all { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+.kat-tile-all { display: grid; place-items: center; font-size: 2rem; color: var(--gold); background: var(--night-3); }
+.kat-tile > span:last-child { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px 12px; }
+.kat-tile small { color: var(--ink-dim); font-size: .8rem; }
+.kat-fbtn { display: none; }
+.kat-active { display: flex; flex-wrap: wrap; gap: 8px; margin: -6px 0 16px; }
+.kat-active:empty { display: none; }
+.kat-chipx { font: inherit; font-size: .85rem; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--gold); background: var(--note); color: var(--ink); cursor: pointer; }
+.kat-clear { font: inherit; font-size: .85rem; border: 0; background: none; color: var(--gold); text-decoration: underline; cursor: pointer; padding: 6px 4px; }
+.kat-body { display: grid; grid-template-columns: minmax(200px, 250px) minmax(0, 1fr); gap: clamp(18px, 3vw, 32px); align-items: start; }
+.kat-main .grid.g7 { margin: 0; }
+.kat-side { position: sticky; top: 90px; max-height: calc(100vh - 110px); overflow: auto; padding: 4px 6px 4px 0; }
+.kat-side-h, .kat-side-f .kat-show { display: none; }
+.kat-fs { border: 0; margin: 0 0 18px; padding: 0 0 16px; border-bottom: 1px solid var(--line); min-width: 0; }
+.kat-fs legend { font-weight: 700; font-size: .9rem; margin-bottom: 8px; padding: 0; color: var(--ink); }
+.kat-ck { display: flex; align-items: center; gap: 8px; padding: 5px 0; cursor: pointer; font-size: .92rem; color: var(--ink); }
+.kat-ck input { position: absolute; opacity: 0; pointer-events: none; }
+.kat-box { width: 18px; height: 18px; flex: none; border-radius: 5px; border: 1.5px solid var(--ink-dim); display: grid; place-items: center; transition: background .15s, border-color .15s; }
+.kat-ck input:checked + .kat-box { background: var(--btn); border-color: var(--btn); }
+.kat-ck input:checked + .kat-box::after { content: ''; width: 9px; height: 5px; border: 2px solid var(--btn-fg); border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -1px); }
+.kat-ck input:focus-visible + .kat-box { outline: 2px solid var(--gold); outline-offset: 2px; }
+.kat-ckt { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.kat-ck em { font-style: normal; font-size: .8rem; color: var(--ink-dim); }
+.kat-ck.off { opacity: .45; }
+.kat-side-f { display: flex; gap: 8px; }
+.kat-close { border: 0; background: var(--night-3); color: var(--ink); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1rem; }
+@media (max-width: 860px) {
+  .kat-body { grid-template-columns: minmax(0, 1fr); }
+  .kat-fbtn { display: inline-flex; }
+  .kat-side { position: fixed; z-index: 120; left: 0; right: 0; bottom: 0; top: auto; max-height: 82vh; padding: 0 18px calc(16px + env(safe-area-inset-bottom)); background: var(--night-2); border-radius: 20px 20px 0 0; box-shadow: 0 -20px 50px rgba(0, 0, 0, .35); transform: translateY(105%); transition: transform .3s ease; overflow: auto; }
+  body.kat-open .kat-side { transform: none; }
+  body.kat-open::after { content: ''; position: fixed; inset: 0; z-index: 110; background: rgba(5, 8, 20, .5); }
+  .kat-side-h { display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; padding: 16px 0 12px; background: var(--night-2); z-index: 1; }
+  .kat-side-f { position: sticky; bottom: 0; padding: 12px 0 0; background: var(--night-2); }
+  .kat-side-f .kat-show { display: inline-flex; flex: 1; justify-content: center; }
+  .kat-tiles { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+}
+
+/* ===== В «Один каталог с разделами» ===== */
+.kat-stick { position: sticky; top: var(--kat-top, 0px); z-index: 30; margin: 0 calc(-1 * clamp(8px, 2vw, 16px)); padding: 10px clamp(8px, 2vw, 16px) 0; background: var(--night); border-bottom: 1px solid var(--line); }
+.kat-c > .kat-tools { margin-top: 0; }
+.kat-stick { padding-bottom: 10px; }
+.kat-anch { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px; }
+.kat-a { flex: none; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 600; font-size: .92rem; transition: background .2s, color .2s; }
+.kat-a.on, .kat-a:hover { background: var(--btn); color: var(--btn-fg); border-color: var(--btn); }
+.kat-c .kat-plant { margin-top: 18px; }
+.kat-sec { padding-top: clamp(24px, 4vw, 40px); scroll-margin-top: 160px; }
+.kat-sec-h { display: flex; gap: clamp(12px, 2vw, 20px); align-items: center; margin-bottom: 18px; }
+.kat-sec-h img { width: clamp(64px, 9vw, 96px); aspect-ratio: 1; object-fit: cover; border-radius: 50%; flex: none; border: 1px solid var(--line); }
+.kat-sec-h h2 { margin: 0 0 4px; font-family: var(--head); font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.15; }
+.kat-sec-h p { margin: 0; color: var(--ink-dim); max-width: 62ch; }
+.kat-sec-lines { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.kat-sec-lines .chip { text-decoration: none; font-size: .82rem; padding: 5px 12px; }
+.kat-sec > .kat-more-btn { display: flex; margin: 20px auto 0; }
+
+/* ===== шапка: «Магазин» с разделами ===== */
+.kat-nav { position: relative; display: inline-flex; align-items: center; }
+.kat-caret { width: 12px; height: 12px; margin-left: 4px; vertical-align: -1px; transition: transform .2s; }
+.kat-mm { position: absolute; top: 100%; left: -16px; z-index: 60; padding-top: 12px; opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .2s, transform .2s, visibility .2s; }
+.kat-nav:hover .kat-mm, .kat-nav:focus-within .kat-mm { opacity: 1; visibility: visible; transform: none; }
+.kat-nav:hover .kat-caret { transform: rotate(180deg); }
+.kat-mm-in { min-width: 270px; padding: 10px; border-radius: 16px; background: var(--night-2); border: 1px solid var(--line); box-shadow: var(--shadow); display: flex; flex-direction: column; color: var(--ink); }
+.kat-mm a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 12px; border-radius: 10px; color: inherit; text-decoration: none; white-space: normal; }
+.kat-mm a:hover { background: var(--glass-h); }
+.kat-mm a b { font-weight: 600; font-size: .8rem; opacity: .6; }
+.kat-mm-all { font-weight: 700; border-bottom: 1px solid var(--line); border-radius: 10px 10px 0 0 !important; margin-bottom: 4px; }
+.kat-mm-l { display: flex; flex-wrap: wrap; gap: 2px 4px; padding: 0 6px 6px 14px; }
+.kat-mm-l a { justify-content: flex-start; gap: 0; padding: 4px 8px; font-size: .85rem; color: var(--ink-dim); }
+@media (max-width: 960px) {
+  .kat-nav { display: flex; flex-direction: column; align-items: stretch; }
+  .kat-caret { display: none; }
+  .kat-mm { position: static; opacity: 1; visibility: visible; transform: none; padding: 0 0 6px 12px; }
+  .kat-mm-in { min-width: 0; padding: 0; border: 0; box-shadow: none; background: transparent; }
+  .kat-mm a { padding: 6px 10px; font-size: .92rem; }
+  .kat-mm-all { border-bottom: 0; }
+}
+
+/* ===== страница товара новых разделов ===== */
+.kat-soon-note { display: flex; flex-direction: column; gap: 4px; margin: 0; color: var(--ink-dim); }
+.kat-soon-note b { color: var(--ink); font-size: 1.1rem; }
+.kat-soonp .sticky-buy, .kat-soonp #p25Sticky { display: none !important; }

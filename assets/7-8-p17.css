@@ -1,0 +1,19 @@
+/* п.17 «Сайт.docx» — каталог: вертикальные отступы над товарами меньше на ~35–40%, стиль тот же (А «Просто плотнее», выбор 2026-12-15) */
+body[data-page="catalog"] .page-top { padding: 24px 0 0; }
+body[data-page="catalog"] .page-top .eyebrow { margin-bottom: 6px; }
+body[data-page="catalog"] .page-top h1 { font-size: 72px; line-height: 1.08; margin-bottom: 14px; }
+body[data-page="catalog"] #lineAbout { max-width: 104ch !important; margin-bottom: 0; }
+body[data-page="catalog"] .line-tiles { margin: 18px 0 12px; }
+body[data-page="catalog"] #f2 { margin-bottom: 16px !important; }
+body[data-page="catalog"] .shelves { gap: 24px; }
+body[data-page="catalog"] .shelf { padding-top: 18px; }
+body[data-page="catalog"] .shelf-h { margin-bottom: 10px; }
+body[data-page="catalog"] .shelf .track { padding-top: 4px; }
+@media (max-width: 900px) {
+  body[data-page="catalog"] .page-top { padding-top: 16px; }
+  body[data-page="catalog"] .page-top h1 { font-size: 44px; margin-bottom: 8px; }
+  body[data-page="catalog"] #lineAbout { font-size: .92rem; line-height: 1.5; }
+  body[data-page="catalog"] .line-tiles { margin: 12px -16px 8px; }
+  body[data-page="catalog"] #f2 { margin-bottom: 12px !important; }
+  body[data-page="catalog"] .shelf { padding-top: 14px; }
+}

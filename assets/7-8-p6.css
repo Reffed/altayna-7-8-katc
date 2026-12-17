@@ -1,0 +1,41 @@
+/* п.6 «Сайт.docx» — солнце и луна на первом экране (один элемент .moon: днём солнце, ночью луна) */
+
+/* СОЛНЦЕ: вдвое меньше, среди облаков, частично за облаком, мягкие края и рассеянный свет */
+html.day .moon { top: calc(11% - 99px); right: calc(21% - 99px); width: 264px; height: 264px; border-radius: 50%; mix-blend-mode: screen; box-shadow: none;
+  /* диск ~66px в центре + рассеянный свет одним градиентом (без box-shadow — иначе на краю диска виден «ободок») */
+  background: radial-gradient(circle closest-side, #FFFFF7 0, #FFFCEB 11%, rgba(255,246,212,.9) 15%, rgba(255,238,196,.5) 21%,
+    rgba(255,236,196,.24) 36%, rgba(255,236,200,.1) 62%, rgba(255,236,200,0) 100%); }
+/* облачко перед солнцем: закрывает его нижнюю левую часть */
+html.day .moon::after { content: ''; position: absolute; left: 36px; top: 127px; width: 152px; height: 46px; border-radius: 50%;
+  background: radial-gradient(ellipse at 55% 50%, rgba(255,255,255,.92) 0, rgba(250,252,255,.8) 35%, rgba(240,246,252,.35) 62%, rgba(240,246,252,0) 75%);
+  filter: blur(6px); }
+html.day .moon::before { content: ''; position: absolute; left: 73px; top: 140px; width: 92px; height: 30px; border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255,255,255,.85) 0, rgba(255,255,255,.4) 50%, rgba(255,255,255,0) 72%); filter: blur(5px); }
+
+/* ЛУНА — меньше и выше */
+html:not(.day) .moon { top: 9%; right: 14%; width: 66px; height: 66px; }
+
+/* А: полная луна с морями и кратерами, тёплый молочный цвет */
+html.moon-a:not(.day) .moon {
+  background:
+    radial-gradient(circle at 30% 34%, rgba(150,140,118,.34) 0 10%, transparent 13%),
+    radial-gradient(circle at 46% 28%, rgba(150,140,118,.28) 0 8%, transparent 11%),
+    radial-gradient(ellipse 22% 16% at 58% 46%, rgba(150,140,118,.3), transparent),
+    radial-gradient(ellipse 16% 22% at 38% 58%, rgba(150,140,118,.26), transparent),
+    radial-gradient(circle at 66% 70%, rgba(255,255,255,.55) 0 3%, rgba(150,140,118,.3) 4% 6%, transparent 7%),
+    radial-gradient(circle at 72% 30%, rgba(150,140,118,.25) 0 3%, transparent 4.5%),
+    radial-gradient(circle at 24% 66%, rgba(150,140,118,.22) 0 2.5%, transparent 4%),
+    radial-gradient(circle at 40% 38%, #FFFBEC 0%, #F6EBCB 55%, #DCCCA2 100%);
+  box-shadow: inset -6px -5px 12px rgba(120,105,75,.28), 0 0 34px 10px rgba(246,235,203,.3), 0 0 110px 40px rgba(246,235,203,.1); }
+
+/* Б: тонкий растущий месяц (освещён справа, как буква «Р» без палочки), свечение только вокруг серпа */
+html.moon-b:not(.day) .moon { background: none; box-shadow: none; transform: rotate(-18deg);
+  filter: drop-shadow(0 0 6px rgba(250,238,205,.55)) drop-shadow(0 0 22px rgba(250,238,205,.28)); }
+html.moon-b:not(.day) .moon::before { content: ''; position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 60% 45%, #FFFBEC, #F3E5BF 70%, #E6D4A6);
+  -webkit-mask: radial-gradient(circle at 32% 50%, transparent 0 60%, #000 61%); mask: radial-gradient(circle at 32% 50%, transparent 0 60%, #000 61%); }
+
+@media (max-width: 560px) {
+  html.day .moon { width: 264px; height: 264px; top: calc(10% - 99px); right: calc(16% - 99px); transform: scale(.55); }
+  html:not(.day) .moon { width: 40px; height: 40px; top: 8%; right: 10%; }
+}

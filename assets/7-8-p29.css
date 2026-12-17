@@ -1,0 +1,96 @@
+/* п.29 тест «Найди свою тропу к красивой коже»: общие стили + три варианта (p29-a гора, p29-b карточки, p29-c созвездие). Тексты переносятся, не обрезаются */
+.p29-box { border-radius: 32px; border: 1px solid var(--line); background: linear-gradient(140deg, color-mix(in srgb, var(--gold) 9%, transparent), transparent 60%), var(--glass); padding: clamp(20px, 4vw, 44px); }
+.p29 h2 { margin: 6px 0 8px; font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.15; }
+.p29-lead { margin: 0; color: var(--ink-dim); max-width: 46ch; line-height: 1.5; }
+.p29-step { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--gold); }
+.p29-q h3 { margin: 8px 0 6px; font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.25; }
+.p29-hint { margin: 0 0 4px; font-size: .88rem; color: var(--ink-dim); }
+.p29-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 16px; }
+.p29-o { text-align: left; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--night-2); color: var(--gold-soft); font: 500 .95rem var(--body); line-height: 1.35; cursor: pointer; transition: border-color .2s, background .2s, transform .15s; }
+.p29-o:hover { border-color: var(--gold); transform: translateY(-1px); }
+.p29-o.on { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 16%, var(--night-2)); box-shadow: inset 0 0 0 1px var(--gold); }
+.p29-o:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.p29-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; min-height: 40px; }
+.p29-back { background: none; border: 0; padding: 6px 0; color: var(--ink-dim); font: inherit; cursor: pointer; }
+.p29-back:hover { color: var(--gold); }
+.p29-nav .btn[disabled] { opacity: .45; cursor: default; }
+.p29-in { animation: p29in .35s ease; }
+@keyframes p29in { from { opacity: 0; transform: translateY(8px); } }
+/* результат */
+.p29-rh h3 { margin: 6px 0 6px; font-size: clamp(1.5rem, 2.6vw, 2rem); color: var(--c); line-height: 1.2; }
+.p29-rh h3 small { display: block; font: 500 .9rem var(--body); letter-spacing: 0; color: var(--ink-dim); font-weight: 500; margin-top: 4px; }
+.p29-rh p { margin: 0 0 14px; color: var(--ink-dim); line-height: 1.5; }
+.p29-prog { display: grid; gap: 14px; }
+.p29-prog > div > b { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--gold); margin-bottom: 8px; }
+.p29-prog ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+.p29-it > a { flex: none; }
+.p29-it { display: flex; gap: 10px; align-items: center; padding: 10px; border-radius: 18px; background: var(--night-2); border: 1px solid var(--line); }
+.p29-n { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: .8rem; font-weight: 700; background: var(--gold); color: #1C2650; }
+.p29-it img { flex: none; width: 48px; height: 60px; object-fit: cover; border-radius: 10px; display: block; }
+.p29-it div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.p29-it small { font-size: .74rem; color: var(--ink-dim); line-height: 1.3; }
+.p29-it div a { text-decoration: none; font-weight: 600; color: var(--gold-soft); font-size: .9rem; line-height: 1.3; }
+.p29-it div span { font-size: .82rem; color: var(--ink-dim); white-space: nowrap; }
+.p29-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-top: 18px; }
+.p29-buy > div { display: flex; flex-direction: column; gap: 2px; margin-right: auto; }
+.p29-buy small { color: var(--gold); font-size: .82rem; }
+.p29-note { margin: 12px 0 0; font-size: .78rem; color: var(--ink-dim); }
+
+/* A — «Тропа к вершине»: слева гора, справа вопрос */
+.p29-a .p29-box { display: grid; grid-template-columns: minmax(260px, 5fr) 7fr; gap: clamp(20px, 4vw, 48px); align-items: center; }
+.p29-a.p29-fin .p29-box { grid-template-columns: minmax(220px, 4fr) 8fr; }
+.p29-mt { display: block; width: 100%; max-width: 420px; height: auto; margin-top: 14px; overflow: visible; }
+.p29-m1 { fill: var(--gold); opacity: .08; }
+.p29-m2 { fill: var(--gold); opacity: .05; }
+.p29-way { fill: none; stroke: var(--line); stroke-width: 2; stroke-dasharray: 3 6; stroke-linecap: round; }
+.p29-done { fill: none; stroke: var(--gold); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.p29-wp { fill: var(--line); }
+.p29-wp.on { fill: var(--gold); }
+.p29-flag { fill: var(--line); stroke: var(--line); stroke-width: 1.5; stroke-linejoin: round; transition: fill .4s; }
+.p29-flag.on { fill: var(--gold); stroke: var(--gold); }
+.p29-me { transition: transform .6s cubic-bezier(.3, .7, .3, 1); }
+.p29-me-h { fill: color-mix(in srgb, var(--gold) 25%, transparent); animation: p29pulse 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.p29-me-c { fill: var(--gold); }
+.p29-alt { font-size: 12px; font-weight: 700; fill: var(--gold); }
+@keyframes p29pulse { 50% { transform: scale(1.5); opacity: .3; } }
+
+/* B — «Карточки»: всё в одной колонке, прогресс — вершины */
+.p29-b .p29-box { max-width: 860px; margin: 0 auto; text-align: left; }
+.p29-peaks { display: flex; gap: 10px; align-items: center; margin: 18px 0 18px; flex-wrap: wrap; }
+.p29-peaks span { font-size: 1.15rem; color: var(--line); transition: color .3s, transform .3s; }
+.p29-peaks span.on { color: var(--gold); }
+.p29-peaks span.now { color: var(--gold-soft); transform: scale(1.3); }
+.p29-peaks .p29-top { margin-left: 4px; }
+.p29-peaks .p29-top.on { color: var(--gold); transform: scale(1.3); }
+.p29-b .p29-card { border-top: 1px dashed var(--line); padding-top: 18px; }
+.p29-b .p29-opts { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+
+/* C — «Созвездие»: ночное небо, звёзды зажигаются */
+.p29-c .p29-box { display: grid; grid-template-columns: minmax(260px, 5fr) 7fr; gap: clamp(20px, 4vw, 48px); align-items: center;
+  background: radial-gradient(120% 90% at 15% 20%, rgba(120, 140, 255, .12), transparent 60%), linear-gradient(160deg, #0E1638, #0A0F27); border-color: rgba(255, 255, 255, .12); color: #DDE3F5; }
+.p29-c h2, .p29-c .p29-q h3 { color: #F3E3B5; }
+.p29-c .p29-lead, .p29-c .p29-hint, .p29-c .p29-rh p, .p29-c .p29-note { color: #A9B3D6; }
+.p29-c .p29-o, .p29-c .p29-it { background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .14); color: #F3E3B5; }
+.p29-c .p29-it div a { color: #F3E3B5; }
+.p29-c .btn:not(.ghost) { background: #E9C46A; color: #1C2650; border-color: #E9C46A; }
+.p29-c .btn.ghost { background: transparent; color: #F3E3B5; border: 1px solid rgba(255, 255, 255, .3); }
+.p29-c .p29-back { color: #A9B3D6; }
+.p29-c.p29-fin .p29-box { grid-template-columns: minmax(220px, 4fr) 8fr; }
+.p29-sky { display: block; width: 100%; max-width: 420px; height: auto; margin-top: 14px; overflow: visible; }
+.p29-ln { stroke: #E9C46A; stroke-width: 1.4; stroke-dasharray: 200; stroke-dashoffset: 0; animation: p29draw .8s ease; opacity: .8; }
+@keyframes p29draw { from { stroke-dashoffset: 200; } }
+.p29-st path { fill: rgba(255, 255, 255, .25); transition: fill .4s; }
+.p29-st .p29-glow { fill: transparent; }
+.p29-st.on path { fill: #F3E3B5; }
+.p29-st.on .p29-glow { fill: rgba(233, 196, 106, .14); }
+.p29-st.now .p29-glow { fill: rgba(233, 196, 106, .3); animation: p29pulse 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+
+@media (prefers-reduced-motion: reduce) { .p29-in, .p29-me, .p29-me-h, .p29-ln, .p29-st.now .p29-glow { animation: none; transition: none; } }
+@media (max-width: 860px) {
+  .p29-a .p29-box, .p29-c .p29-box, .p29-a.p29-fin .p29-box, .p29-c.p29-fin .p29-box { grid-template-columns: 1fr; }
+  .p29-mt, .p29-sky { max-width: 300px; margin: 10px auto 0; }
+  .p29-a.p29-fin .p29-art, .p29-c.p29-fin .p29-art { display: none; }
+  .p29-opts { grid-template-columns: 1fr; }
+  .p29-b .p29-opts { grid-template-columns: 1fr; }
+  .p29-buy .btn { width: 100%; }
+}

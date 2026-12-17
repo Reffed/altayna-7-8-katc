@@ -1,0 +1,12 @@
+/* п.17 «Сайт.docx» — прокрутка полок каталога. Вариант 1 (wheel): колёсико листает полку вбок; вариант 3 (bar): своя видимая полоса прокрутки под полкой */
+html[data-p17w="wheel"] body[data-page="catalog"] .shelf .track { scroll-snap-type: x proximity; overscroll-behavior-x: contain; }
+/* bar: системную полосу прячем (на Mac/ноутбуках её всё равно не видно), рисуем свою — её можно тянуть и по ней можно щёлкнуть */
+html[data-p17w="bar"] body[data-page="catalog"] .shelf .track { scrollbar-width: none; padding-bottom: 8px; }
+html[data-p17w="bar"] body[data-page="catalog"] .shelf .track::-webkit-scrollbar { display: none; }
+.p17-bar { position: relative; height: 22px; margin: 2px 0 12px; cursor: pointer; touch-action: none; }
+.p17-bar::before { content: ''; position: absolute; left: 0; right: 0; top: 9px; height: 4px; border-radius: 4px; background: color-mix(in srgb, var(--c) 18%, transparent); }
+.p17-bar i { position: absolute; top: 6px; height: 10px; border-radius: 10px; background: var(--c); transition: height .2s, top .2s, box-shadow .2s; cursor: grab; }
+.p17-bar:hover i, .p17-bar.drag i { top: 5px; height: 12px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 20%, transparent); }
+.p17-bar.drag i { cursor: grabbing; }
+.p17-bar[hidden] { display: none; }
+@media (max-width: 900px) { .p17-bar { display: none; } html[data-p17w="bar"] body[data-page="catalog"] .shelf .track { padding-bottom: 18px; } }

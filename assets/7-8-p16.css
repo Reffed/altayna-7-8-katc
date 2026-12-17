@@ -1,0 +1,67 @@
+/* п.16 «Сайт.docx» — полоса выгод перед «Хитами». Вид задаёт класс секции: p16-a строка, p16-b карточки, p16-c лента-звёзды */
+section.p16 { padding: 44px 0 0; }
+.p16-i { color: inherit; text-decoration: none; }
+.p16-ic svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.p16-n { white-space: nowrap; }
+
+/* А «Тонкая строка» */
+.p16-a .p16-row { display: flex; justify-content: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.p16-a .p16-i { flex: 1 1 0; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 18px 20px; font-size: .95rem; color: var(--ink); transition: color .3s; }
+.p16-a .p16-i + .p16-i { border-left: 1px solid var(--line); }
+.p16-a .p16-i:hover { color: var(--gold); }
+.p16-a .p16-ic { flex: none; width: 22px; height: 22px; color: var(--gold); }
+.p16-a .p16-tx { display: inline-block; }
+.p16-a .p16-tx::first-letter { text-transform: uppercase; }
+.p16-a .p16-n { color: var(--gold-soft); font-weight: 700; }
+
+/* Б «Три карточки» */
+.p16-b .p16-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.p16-b .p16-i { position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 18px; padding: 22px 24px;
+  border: 1px solid var(--line); border-radius: 20px; background: var(--glass); transition: transform .35s, border-color .35s, background .35s; }
+.p16-b .p16-i:hover { transform: translateY(-3px); border-color: var(--gold); background: var(--glass-h); }
+.p16-b .p16-ic { width: 46px; height: 46px; padding: 11px; border-radius: 50%; color: var(--gold); border: 1px solid var(--line); }
+.p16-b .p16-tx { display: flex; flex-direction: column; }
+.p16-b .p16-pre { order: 1; font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: var(--ink-dim); }
+.p16-b .p16-n { order: 2; font: 500 2.6rem/1.05 var(--head); color: var(--gold); }
+.p16-b .p16-t { order: 3; color: var(--gold-soft); font-weight: 600; font-size: .92rem; line-height: 1.35; }
+
+/* В «Лента-звёзды»: ночная лента и днём; цифры набегают */
+.p16-c .p16-row { position: relative; overflow: hidden; display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 26px; padding: 8px;
+  background: linear-gradient(120deg, #101A44, #1B1748 55%, #2A1640); color: #C9D2EA; box-shadow: 0 24px 50px -28px rgba(11,16,40,.7); }
+.p16-c .p16-row::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .8;
+  background-image: radial-gradient(1.2px 1.2px at 8% 30%, #fff, transparent), radial-gradient(1px 1px at 22% 78%, #fff, transparent),
+    radial-gradient(1.4px 1.4px at 41% 18%, #FFE9A8, transparent), radial-gradient(1px 1px at 57% 70%, #fff, transparent),
+    radial-gradient(1.3px 1.3px at 73% 26%, #fff, transparent), radial-gradient(1px 1px at 88% 64%, #FFE9A8, transparent),
+    radial-gradient(1px 1px at 95% 20%, #fff, transparent), radial-gradient(1px 1px at 33% 50%, #fff, transparent);
+  animation: p16tw 5s ease-in-out infinite alternate; }
+@keyframes p16tw { to { opacity: .35; } }
+.p16-c .p16-i { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 26px 18px 24px; border-radius: 20px; transition: background .35s; }
+.p16-c .p16-i:hover { background: rgba(255,255,255,.06); }
+.p16-c .p16-i + .p16-i::before { content: ''; position: absolute; left: 0; top: 22%; bottom: 22%; border-left: 1px solid rgba(255,255,255,.12); }
+.p16-c .p16-ic { width: 44px; height: 44px; padding: 10px; border-radius: 50%; color: #E9C46A; margin-bottom: 10px;
+  background: radial-gradient(circle, rgba(233,196,106,.22), transparent 70%); box-shadow: 0 0 22px rgba(233,196,106,.35); }
+.p16-c .p16-tx { display: flex; flex-direction: column; align-items: center; }
+.p16-c .p16-pre { order: 1; font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: #8E9AC0; }
+.p16-c .p16-n { order: 2; font: 500 2.9rem/1.05 var(--head); color: #E9C46A; text-shadow: 0 0 18px rgba(233,196,106,.35); }
+.p16-c .p16-t { order: 3; color: #F3E3B5; font-weight: 600; font-size: .92rem; }
+.p16-b .p16-pre:empty::before, .p16-c .p16-pre:empty::before { content: '\00a0'; }
+
+/* после шорткатов font — иначе Cormorant рисует «старинные» цифры (1 похожа на I) */
+.p16 .p16-n { font-variant-numeric: lining-nums proportional-nums; font-feature-settings: 'lnum' 1; }
+.p16-a .d1 .p16-t { display: none; }
+
+@media (max-width: 900px) {
+  section.p16 { padding-top: 28px; }
+  .p16-a .p16-row { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .p16-a .p16-row::-webkit-scrollbar { display: none; }
+  .p16-a .p16-i { flex: 0 0 auto; scroll-snap-align: start; padding: 14px 16px; font-size: .88rem; white-space: nowrap; }
+  .p16-b .p16-row { grid-template-columns: 1fr; gap: 10px; }
+  .p16-b .p16-i { padding: 14px 18px; gap: 14px; border-radius: 16px; }
+  .p16-b .p16-n { font-size: 2.1rem; }
+  .p16-c .p16-row { grid-template-columns: 1fr; border-radius: 20px; }
+  .p16-c .p16-i { flex-direction: row; text-align: left; gap: 14px; padding: 14px 16px; }
+  .p16-c .p16-i + .p16-i::before { left: 16px; right: 16px; top: 0; bottom: auto; border-left: 0; border-top: 1px solid rgba(255,255,255,.12); }
+  .p16-c .p16-ic { margin: 0; flex: none; }
+  .p16-c .p16-tx { align-items: flex-start; }
+  .p16-c .p16-n { font-size: 2.2rem; }
+}

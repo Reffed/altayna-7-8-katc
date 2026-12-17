@@ -1,0 +1,47 @@
+/* Пузыри растений над «Созвездием»: А лента / Б россыпь / В пузыри в созвездии */
+.pb-draft { display: inline-block; padding: 2px 10px; border: 1.5px dashed currentColor; border-radius: 999px; font-size: .9em; opacity: .7; }
+.pb-go { display: inline-block; margin-left: 6px; font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+
+/* ---------- А «Лента вбок» ---------- */
+.berry-row.pb-tape-wrap { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; flex-wrap: nowrap; }
+.pb-tape { display: flex; gap: clamp(10px, 2vw, 28px); overflow-x: auto; scrollbar-width: none; padding: 26px 8px 14px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.pb-tape::-webkit-scrollbar { display: none; }
+.pb-tape .berry { flex: 0 0 auto; width: clamp(96px, 11vw, 150px); }
+.pb-tape .berry img { animation-delay: calc(var(--i) * -0.8s); }
+.pb-arr { flex: none; }
+@media (max-width: 700px) {
+  .berry-row.pb-tape-wrap { grid-template-columns: 1fr; margin-left: -16px; margin-right: -16px; }
+  .pb-arr { display: none; }
+  .pb-tape .berry { width: 96px; font-size: .85rem; }
+}
+
+/* ---------- Б «Россыпь» ---------- */
+.berry-row.pb-cloud { display: grid; grid-template-columns: repeat(6, 1fr); gap: 34px 10px; justify-items: center; align-items: center; margin: 34px auto 16px; max-width: 1100px; }
+.pb-cloud .berry { width: calc(170px * var(--s)); translate: var(--dx) var(--dy); font-size: calc(.8rem + .25rem * var(--s)); }
+.pb-cloud .berry img { animation-duration: var(--dur); animation-delay: var(--del); }
+.pb-cloud .berry span { opacity: .85; position: relative; z-index: 3; }
+.pb-cloud .berry img { position: relative; z-index: 1; }
+@media (max-width: 900px) {
+  .berry-row.pb-cloud { grid-template-columns: repeat(3, 1fr); gap: 26px 6px; }
+  .pb-cloud .berry { width: calc(112px * var(--s)); translate: calc(var(--dx) * .4) 0; font-size: .78rem; }
+}
+
+/* ---------- В «Пузыри в созвездии»: пузыри вместо звёзд, всегда видны; выбранный (о нём карточка внизу) крупнее и светится ---------- */
+html.pb-star #berryRow, html.pb-star #berryText { display: none; }
+.c15-bimg { transform: scale(.82); transform-origin: 0 0; transform-box: view-box; transition: transform .6s cubic-bezier(.2, 1.4, .4, 1), filter .4s; pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .22)); }
+.c15-star.on .c15-bimg { transform: scale(1.2); filter: drop-shadow(0 0 14px rgba(255, 214, 120, .9)) drop-shadow(0 8px 12px rgba(0, 0, 0, .2)); }
+html.pb-star .c15-shape, html.pb-star .c15-glow { display: none; }
+html.pb-star .c15-star text { transition: font-weight .3s, opacity .3s; opacity: .7; }
+html.pb-star .c15-star.on text { opacity: 1; }
+.c15-info.c15-has-bub { position: relative; padding-left: 168px; min-height: 150px; }
+.c15-bub { position: absolute; left: 26px; top: calc(50% - 60px); width: 120px; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .22)); animation: float 7s ease-in-out infinite; }
+.c15-info.c15-swap > * { animation: pbSwap .5s ease both; }
+.c15-info.c15-swap > .c15-bub { animation: pbSwap .5s ease both, float 7s ease-in-out .5s infinite; }
+@keyframes pbSwap { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+@media (max-width: 700px) {
+  .c15-info.c15-has-bub { padding-left: 22px; padding-top: 104px; }
+  .c15-bub { left: calc(50% - 42px); top: 14px; width: 84px; }
+}
+@media (prefers-reduced-motion: reduce) { .c15-info.c15-swap > * { animation: none; } }
